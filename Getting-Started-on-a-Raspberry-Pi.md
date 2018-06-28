@@ -13,7 +13,7 @@ If you're new to docker, here's a great way to get started.
 - Disable password logins: `PasswordAuthentication no` in /etc/ssh/sshd_config
 
 Note: You may have to enable password logins on your mac os client temporarily to complete these steps.
-- `systemctl restart ssh.service`
+- `systemctl restart ssh`
 
 ### On rpi:
 
@@ -30,7 +30,7 @@ Note: You may have to enable password logins on your mac os client temporarily t
 ## Unifi Image Upgrade
 
 - `docker pull ryansch/unifi-rpi:latest`
-- `sudo systemctl restart unifi.service`
+- `sudo systemctl restart unifi`
 
 ## Hypriot Upgrade
 

@@ -21,4 +21,11 @@ docker run -it --rm httpd:alpine htpasswd -Bn unifi
 # Create blank acme config
 touch acme.json
 chmod 600 acme.json
+
+# docker-compose start
+docker-compose up -d
+
+# systemd start
+systemctl enable /opt/unifi/unifi.service
+systemctl start unifi
 ```

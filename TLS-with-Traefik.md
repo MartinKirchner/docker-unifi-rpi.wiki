@@ -22,6 +22,8 @@ docker run -it --rm httpd:alpine htpasswd -Bn unifi
 touch acme.json
 chmod 600 acme.json
 
+# Pick one of the two following startup sequences:
+
 # docker-compose start
 docker-compose up -d
 

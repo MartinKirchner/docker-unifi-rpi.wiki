@@ -11,6 +11,7 @@ wget https://raw.githubusercontent.com/ryansch/docker-unifi-rpi/master/traefik.y
 # Edit both traefik.toml and traefik.yml and replace all instances of `CHANGEME`
 
 mv traefik.yml docker-compose.yml
+
 # Optional systemd support
 wget https://raw.githubusercontent.com/ryansch/docker-unifi-rpi/master/contrib/unifi.service
 

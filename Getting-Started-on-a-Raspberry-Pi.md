@@ -19,7 +19,7 @@ Note: You may have to enable password logins on your mac os client temporarily t
 
 - `cd /opt`
 - `sudo git clone https://github.com/ryansch/docker-unifi-rpi unifi`
-- `sudo systemctl enable /opt/unifi/unifi.service
+- `sudo systemctl enable /opt/unifi/unifi.service`
 - `docker pull ryansch/unifi-rpi:latest` (For download and extract progress)
 - `sudo systemctl start unifi`
 

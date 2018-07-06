@@ -33,6 +33,7 @@ write_files:
   - content: |
       persistent
       # static IP configuration:
+      # CHANGEME: update for your network
       interface eth0
       static ip_address=192.168.1.2/24
       static routers=192.168.1.1

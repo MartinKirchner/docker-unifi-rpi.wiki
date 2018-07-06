@@ -7,7 +7,7 @@ If you're new to docker, here's a great way to get started.
 - `curl -O https://raw.githubusercontent.com/hypriot/flash/2.1.1/flash`
 - `chmod +x flash`
 - `sudo mv flash /usr/local/bin/flash`
-- `flash https://github.com/hypriot/image-builder-rpi/releases/download/v1.8.0/hypriotos-rpi-v1.8.0.img.zip` (or latest release)
+- `flash https://github.com/hypriot/image-builder-rpi/releases/download/v1.9.0/hypriotos-rpi-v1.8.0.img.zip` (or latest release)
 - When complete, install sd card into rpi and power on
 - `ssh-copy-id -i .ssh/id_rsa.pub pirate@black-pearl.local` (default password is hypriot)
 - Disable password logins: `PasswordAuthentication no` in /etc/ssh/sshd_config

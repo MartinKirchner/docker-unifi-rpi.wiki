@@ -34,10 +34,10 @@ Note: You may have to enable password logins on your mac os client temporarily t
 
 ## Hypriot Upgrade
 
-- `docker run -it --rm -v unifi_config:/config -v $(pwd):/backup --name=copy -w /config resin/rpi-raspbian:latest tar -zcf /backup/unifi_config.tar.gz .`
+- `docker run -it --rm -v unifi_config:/config -v $(pwd):/backup --name=copy -w /config alpine:latest tar -zcf /backup/unifi_config.tar.gz .`
 - Copy the tarball from the pi to another system
 - Run the flash and setup instructions above stopping before starting unifi.
 - Copy the tarball from another system back to the pi
 - `docker volume create --name unifi_config`
-- `docker run -it --rm -v unifi_config:/config -v $(pwd):/backup --name=copy -w /config resin/rpi-raspbian:latest tar -zxf /backup/unifi_config.tar.gz .`
+- `docker run -it --rm -v unifi_config:/config -v $(pwd):/backup --name=copy -w /config alpine:latest tar -zxf /backup/unifi_config.tar.gz .`
 - Volume is now populated from backup.  Continue with starting unifi.

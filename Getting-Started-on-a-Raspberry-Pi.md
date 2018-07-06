@@ -7,13 +7,44 @@ If you're new to docker, here's a great way to get started.
 - `curl -O https://raw.githubusercontent.com/hypriot/flash/2.1.1/flash`
 - `chmod +x flash`
 - `sudo mv flash /usr/local/bin/flash`
-- `flash https://github.com/hypriot/image-builder-rpi/releases/download/v1.9.0/hypriotos-rpi-v1.9.0.img.zip` (or latest release)
-- When complete, install sd card into rpi and power on
-- `ssh-copy-id -i .ssh/id_rsa.pub pirate@black-pearl.local` (default password is hypriot)
-- Disable password logins: `PasswordAuthentication no` in /etc/ssh/sshd_config
 
-Note: You may have to enable password logins on your mac os client temporarily to complete these steps.
-- `systemctl restart ssh`
+#### Create cloud-config.yml
+```yaml
+#cloud-config
+hostname: black-pearl
+manage_etc_hosts: true
+
+users:
+  - name: pirate
+    gecos: "Hypriot Pirate"
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    groups: users,docker,video
+    plain_text_passwd: hypriot
+    lock_passwd: true
+    ssh_pwauth: false
+    ssh-authorized-keys:
+      - CHANGEME
+
+package_upgrade: true
+
+# Static IP address
+write_files:
+  - content: |
+      persistent
+      # static IP configuration:
+      interface eth0
+      static ip_address=192.168.1.2/24
+      static routers=192.168.1.1
+      static domain_name_servers=192.168.1.1 8.8.8.8
+    path: /etc/dhcpcd.conf
+runcmd:
+  # Pickup the hostname changes
+  - 'systemctl restart avahi-daemon'
+```
+
+- `flash -u cloud-config.yml https://github.com/hypriot/image-builder-rpi/releases/download/v1.9.0/hypriotos-rpi-v1.9.0.img.zip` (or latest release)
+- When complete, install sd card into rpi and power on
 
 ### On rpi:
 

@@ -4,7 +4,7 @@ If you're new to docker, here's a great way to get started.
 
 - Insert rasp pi sd card into mac
 - `brew install pv ssh-copy-id`
-- `curl -O https://raw.githubusercontent.com/hypriot/flash/2.1.1/flash`
+- `curl -LO https://github.com/hypriot/flash/releases/download/2.2.0/flash`
 - `chmod +x flash`
 - `sudo mv flash /usr/local/bin/flash`
 

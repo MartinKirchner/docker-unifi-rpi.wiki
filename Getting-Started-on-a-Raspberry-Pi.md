@@ -4,7 +4,7 @@ If you're new to docker, here's a great way to get started.
 
 - Insert rasp pi sd card into mac
 - `brew install pv ssh-copy-id`
-- `curl -LO https://github.com/hypriot/flash/releases/download/2.2.0/flash`
+- `curl -LO https://github.com/hypriot/flash/releases/download/2.3.0/flash`
 - `chmod +x flash`
 - `sudo mv flash /usr/local/bin/flash`
 
@@ -44,7 +44,7 @@ runcmd:
   - 'systemctl restart avahi-daemon'
 ```
 
-- `flash -u cloud-config.yml https://github.com/hypriot/image-builder-rpi/releases/download/v1.9.0/hypriotos-rpi-v1.9.0.img.zip` (or latest release)
+- `flash -u cloud-config.yml https://github.com/hypriot/image-builder-rpi/releases/download/v1.10.0/hypriotos-rpi-v1.10.0.img.zip` (or latest release)
 - When complete, install sd card into rpi and power on
 
 ### On rpi:

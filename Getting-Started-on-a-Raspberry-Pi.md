@@ -44,7 +44,7 @@ runcmd:
   - 'systemctl restart avahi-daemon'
 ```
 
-- `flash -u cloud-config.yml https://github.com/hypriot/image-builder-rpi/releases/download/v1.10.0/hypriotos-rpi-v1.10.0.img.zip` (or latest release)
+- `flash -u cloud-config.yml https://github.com/hypriot/image-builder-rpi/releases/download/v1.11.3/hypriotos-rpi-v1.11.3.img.zip` (or latest release)
 - When complete, install sd card into rpi and power on
 
 ### On rpi:

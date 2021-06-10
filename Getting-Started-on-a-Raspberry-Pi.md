@@ -42,7 +42,7 @@ ethernets:
 
 ### On mac:
 
-- Visit 1http://<ip address>:80801 with your browser
+- Visit `http://<ip address>:8080` with your browser
 
 ## Unifi Image Upgrade
 

@@ -2,53 +2,38 @@ If you're new to docker, here's a great way to get started.
 
 ### On mac (or any computer really):
 
+- Download Ubuntu Server from https://ubuntu.com/download/raspberry-pi
 - Insert rasp pi sd card into mac
-- `brew install pv ssh-copy-id`
-- `curl -LO https://github.com/hypriot/flash/releases/download/2.7.1/flash`
-- `chmod +x flash`
-- `sudo mv flash /usr/local/bin/flash`
+- `brew install ssh-copy-id`
+- `brew install --cask balenaetcher`
+- Launch Balena Etcher and flash ubuntu server to your sd card
+- Unplug and replug your sd card
 
-#### Create cloud-config.yml
+#### Edit /Volumes/system-boot/network-config
 ```yaml
-#cloud-config
-hostname: black-pearl
-manage_etc_hosts: true
-
-users:
-  - name: pirate
-    gecos: "Hypriot Pirate"
-    sudo: ALL=(ALL) NOPASSWD:ALL
-    shell: /bin/bash
-    groups: users,docker,video
-    plain_text_passwd: hypriot
-    lock_passwd: true
-    ssh_pwauth: false
-    ssh-authorized-keys:
-      - CHANGEME
-
-package_upgrade: true
-
-# Static IP address
-write_files:
-  - content: |
-      persistent
-      # static IP configuration:
-      # CHANGEME: update for your network
-      interface eth0
-      static ip_address=192.168.1.2/24
-      static routers=192.168.1.1
-      static domain_name_servers=192.168.1.1 8.8.8.8
-    path: /etc/dhcpcd.conf
-runcmd:
-  # Pickup the hostname changes
-  - 'systemctl restart avahi-daemon'
+version: 2
+ethernets:
+  eth0:
+    addresses:
+      - 192.168.1.2/24
+    gateway4: 192.168.1.1
+    nameservers:
+      addresses:
+        - 192.168.1.1
 ```
-
-- `flash -u cloud-config.yml https://github.com/hypriot/image-builder-rpi/releases/download/v1.12.3/hypriotos-rpi-v1.12.3.img.zip` (or latest release)
-- When complete, install sd card into rpi and power on
+- Save changes and eject sd card; insert into pi and boot.
+- `unifipi=192.168.1.2`
+- `ssh ubuntu@${unifipi}`
+- Follow prompts to set your password
+- `ssh-copy-id -i ~/.ssh/<your ssh public key> ubuntu@${unifipi}`
+- `scp contrib/provision.sh ubuntu@${unifipi}`
 
 ### On rpi:
 
+- `sudo hostnamectl set-hostname <your desired hostname>`
+- `sudo ./provision.sh`
+- `sudo reboot`
+- Wait for pi to come back up.
 - `cd /opt`
 - `sudo git clone https://github.com/ryansch/docker-unifi-rpi unifi`
 - `sudo systemctl enable /opt/unifi/contrib/unifi.service`
@@ -64,7 +49,7 @@ runcmd:
 - `docker pull ryansch/unifi-rpi:latest`
 - `sudo systemctl restart unifi`
 
-## Hypriot Upgrade
+## OS Upgrade
 
 - `docker run -it --rm -v unifi_config:/config -v $(pwd):/backup --name=copy -w /config alpine:latest tar -zcf /backup/unifi_config.tar.gz .`
 - Copy the tarball from the pi to another system

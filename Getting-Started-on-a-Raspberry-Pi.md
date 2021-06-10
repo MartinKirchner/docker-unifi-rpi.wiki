@@ -42,7 +42,7 @@ ethernets:
 
 ### On mac:
 
-- Visit 'http://black-pearl.local:8080' with your browser
+- Visit 'http://<ip address>:8080' with your browser
 
 ## Unifi Image Upgrade
 

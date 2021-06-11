@@ -34,7 +34,7 @@ packages:
 - `ssh ubuntu@${unifi}`
 - Follow prompts to set your password
 - `ssh-copy-id -i ~/.ssh/<your ssh public key> ubuntu@${unifi}`
-- `scp contrib/provision.sh ubuntu@${unifi}`
+- `scp contrib/provision.sh ubuntu@${unifi}:`
 
 ### On rpi:
 

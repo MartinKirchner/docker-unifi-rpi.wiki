@@ -30,11 +30,11 @@ packages:
 ```
 
 - Save changes and eject sd card; insert into pi and boot.
-- `unifipi=192.168.1.2`
-- `ssh ubuntu@${unifipi}`
+- `unifi=<hostname>.local`
+- `ssh ubuntu@${unifi}`
 - Follow prompts to set your password
-- `ssh-copy-id -i ~/.ssh/<your ssh public key> ubuntu@${unifipi}`
-- `scp contrib/provision.sh ubuntu@${unifipi}`
+- `ssh-copy-id -i ~/.ssh/<your ssh public key> ubuntu@${unifi}`
+- `scp contrib/provision.sh ubuntu@${unifi}`
 
 ### On rpi:
 
@@ -49,7 +49,7 @@ packages:
 
 ### On mac:
 
-- Visit `http://<ip address>:8080` with your browser
+- Visit `http://<hostname>.local:8080` with your browser
 
 ## Unifi Image Upgrade
 

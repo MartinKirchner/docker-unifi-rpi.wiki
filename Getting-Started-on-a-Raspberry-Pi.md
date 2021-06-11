@@ -21,6 +21,14 @@ ethernets:
       addresses:
         - 192.168.1.1
 ```
+
+#### Add the following to /Volumes/system-boot/user-data
+```yaml
+hostname: <your desired hostname>
+packages:
+- avahi-daemon
+```
+
 - Save changes and eject sd card; insert into pi and boot.
 - `unifipi=192.168.1.2`
 - `ssh ubuntu@${unifipi}`
@@ -30,7 +38,6 @@ ethernets:
 
 ### On rpi:
 
-- `sudo hostnamectl set-hostname <your desired hostname>`
 - `sudo ./provision.sh`
 - `sudo reboot`
 - Wait for pi to come back up.

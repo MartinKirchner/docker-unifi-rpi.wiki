@@ -34,7 +34,7 @@ sudo mkdir /opt/unifi
 Create the following files in `/opt/unifi`.
 
 - compose.yml:
-```
+```yaml
 services:
   unifi:
     image: ryansch/unifi-rpi:latest

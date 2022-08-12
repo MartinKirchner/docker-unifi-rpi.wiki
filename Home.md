@@ -83,7 +83,7 @@ volumes:
 ```
 
 - unifi.service:
-```
+```desktop
 [Unit]
 Description=Unifi Controller
 After=docker.service

@@ -122,3 +122,7 @@ CHANGEME_HOSTNAME {
         }
 }
 ```
+
+If using caddy for TLS:
+1. Uncomment the two caddy sections in `compose.yml`.
+2. Change `CHANGEME_HOSTNAME` to your public hostname.

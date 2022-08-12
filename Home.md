@@ -129,7 +129,7 @@ If using caddy for TLS:
 
 ## Run it!
 
-```
+```sh
 cd /opt/unifi
 sudo systemctl enable --now /opt/unifi/unifi.service
 docker compose logs -f

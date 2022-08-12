@@ -33,7 +33,7 @@ sudo mkdir /opt/unifi
 
 Create the following files.
 
-compose.yml:
+- compose.yml:
 ```
 services:
   unifi:
@@ -80,4 +80,45 @@ volumes:
   work:
   # caddy_data:
   # caddy_config:
+```
+
+- unifi.service:
+```
+[Unit]
+Description=Unifi Controller
+After=docker.service
+BindsTo=docker.service
+
+[Service]
+TimeoutStartSec=0
+TimeoutStopSec=30
+Restart=always
+RestartSec=10
+
+WorkingDirectory=/opt/unifi
+
+ExecStartPre=-/usr/bin/docker compose kill
+ExecStartPre=-/usr/bin/docker compose rm -f
+
+ExecStart=/usr/bin/docker compose up --force-recreate
+
+ExecStop=/usr/bin/docker compose stop
+
+[Install]
+WantedBy=multi-user.target
+```
+
+- Caddyfile:
+```
+{
+        log
+}
+
+CHANGEME_HOSTNAME {
+        reverse_proxy https://unifi:8443 {
+                transport http {
+                        tls_insecure_skip_verify
+                }
+        }
+}
 ```

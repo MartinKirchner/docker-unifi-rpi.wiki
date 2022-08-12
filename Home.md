@@ -58,18 +58,18 @@ services:
       - run2:/run/unifi
       - work:/usr/lib/unifi/work
 
-  caddy:
-    image: caddy:2.5.2-alpine
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "8443:8443"
-      - "4443:4443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data
-      - caddy_config:/config
+  # caddy:
+  #   image: caddy:2.5.2-alpine
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #     - "8443:8443"
+  #     - "4443:4443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile
+  #     - caddy_data:/data
+  #     - caddy_config:/config
 
 volumes:
   config:
@@ -78,6 +78,6 @@ volumes:
   run:
   run2:
   work:
-  caddy_data:
-  caddy_config:
+  # caddy_data:
+  # caddy_config:
 ```

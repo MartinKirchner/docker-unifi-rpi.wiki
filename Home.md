@@ -31,7 +31,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 sudo mkdir /opt/unifi
 ```
 
-Create the following files.
+Create the following files in `/opt/unifi`.
 
 - compose.yml:
 ```
@@ -126,3 +126,13 @@ CHANGEME_HOSTNAME {
 If using caddy for TLS:
 1. Uncomment the two caddy sections in `compose.yml`.
 2. Change `CHANGEME_HOSTNAME` to your public hostname.
+
+## Run it!
+
+```
+cd /opt/unifi
+sudo systemctl enable --now /opt/unifi/unifi.service
+docker compose logs -f
+```
+
+Press ctrl+c to exit the logging output.

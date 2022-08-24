@@ -42,10 +42,15 @@ services:
     restart: unless-stopped
     environment:
       JAVA_OPTS: -Xmx1024M
+    # You can use host networking if your controller is on the same local network as your devices.
+    # network_mode: host
+    # Otherwise set up the ports as shown below.
     ports:
       - "3478:3478/udp"
       - "8080:8080"
-      - "8443"
+      - "8443:8443"
+      # Replace the above line with the one below if you're using the caddy container.
+      # - "8443"
       - "8880:8880"
       - "8843"
       - "6789:6789"

@@ -116,16 +116,21 @@ WantedBy=multi-user.target
 - Caddyfile:
 ```
 {
-        log
+	log
+}
+
+CHANGEME_HOSTNAME:8443 {
+	redir https://CHANGEME_HOSTNAME{uri} permanent
 }
 
 CHANGEME_HOSTNAME {
-        reverse_proxy https://unifi:8443 {
-                transport http {
-                        tls_insecure_skip_verify
-                }
-        }
+	reverse_proxy https://unifi:8443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
 }
+
 ```
 
 If using caddy for TLS:

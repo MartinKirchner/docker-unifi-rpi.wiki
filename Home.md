@@ -69,7 +69,7 @@ volumes:
   run2:
   work:
 ```
-See [Common Setup](#common-setup)
+See: [Common Setup](#common-setup)
 
 ### Container Networking
 
@@ -108,7 +108,7 @@ volumes:
   run2:
   work:
 ```
-See [Common Setup](#common-setup)
+See: [Common Setup](#common-setup)
 
 ### Container Networking w/ Caddy
 

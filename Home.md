@@ -32,7 +32,15 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
 sudo mkdir /opt/unifi
 ```
 
-Create the following files in `/opt/unifi`.
+There are 3 different ways to set up unifi with this image.
+
+- [Local Network](#local-network) (docker host networking)
+- [Container Networking](#container-networking) (docker bridge network; can also be used locally)
+- [Container Networking w/ Caddy](#container-networking-w-caddy) (Great for using TLS for a cloud deploy.)
+
+### Local Network
+
+Create the following file in `/opt/unifi`.
 
 - compose.yml:
 ```yaml
@@ -43,15 +51,43 @@ services:
     restart: unless-stopped
     environment:
       JAVA_OPTS: -Xmx1024M
-    # You can use host networking if your controller is on the same local network as your devices.
-    # network_mode: host
-    # Otherwise set up the ports as shown below.
+    network_mode: host
+    volumes:
+      # Unifi v5.0.7 creates all of these directories (some remain empty)
+      - config:/var/lib/unifi
+      - log:/usr/lib/unifi/logs
+      - log2:/var/log/unifi
+      - run:/usr/lib/unifi/run
+      - run2:/run/unifi
+      - work:/usr/lib/unifi/work
+
+volumes:
+  config:
+  log:
+  log2:
+  run:
+  run2:
+  work:
+```
+See [Common Setup](#common-setup)
+
+### Container Networking
+
+Create the following file in `/opt/unifi`.
+
+- compose.yml:
+```yaml
+services:
+  unifi:
+    image: ryansch/unifi-rpi:latest
+    container_name: unifi
+    restart: unless-stopped
+    environment:
+      JAVA_OPTS: -Xmx1024M
     ports:
       - "3478:3478/udp"
       - "8080:8080"
       - "8443:8443"
-      # Replace the above line with the one below if you're using the caddy container.
-      # - "8443"
       - "8880:8880"
       - "8843"
       - "6789:6789"
@@ -64,18 +100,57 @@ services:
       - run2:/run/unifi
       - work:/usr/lib/unifi/work
 
-  # caddy:
-  #   image: caddy:2.5.2-alpine
-  #   restart: unless-stopped
-  #   ports:
-  #     - "80:80"
-  #     - "443:443"
-  #     - "8443:8443"
-  #     - "4443:4443"
-  #   volumes:
-  #     - ./Caddyfile:/etc/caddy/Caddyfile
-  #     - caddy_data:/data
-  #     - caddy_config:/config
+volumes:
+  config:
+  log:
+  log2:
+  run:
+  run2:
+  work:
+```
+See [Common Setup](#common-setup)
+
+### Container Networking w/ Caddy
+
+Create the following files in `/opt/unifi`.
+
+- compose.yml:
+```yaml
+services:
+  unifi:
+    image: ryansch/unifi-rpi:latest
+    container_name: unifi
+    restart: unless-stopped
+    environment:
+      JAVA_OPTS: -Xmx1024M
+    ports:
+      - "3478:3478/udp"
+      - "8080:8080"
+      - "8443"
+      - "8880:8880"
+      - "8843"
+      - "6789:6789"
+    volumes:
+      # Unifi v5.0.7 creates all of these directories (some remain empty)
+      - config:/var/lib/unifi
+      - log:/usr/lib/unifi/logs
+      - log2:/var/log/unifi
+      - run:/usr/lib/unifi/run
+      - run2:/run/unifi
+      - work:/usr/lib/unifi/work
+
+  caddy:
+    image: caddy:2.5.2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8443:8443"
+      - "4443:4443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
 
 volumes:
   config:
@@ -84,9 +159,39 @@ volumes:
   run:
   run2:
   work:
-  # caddy_data:
-  # caddy_config:
+  caddy_data:
+  caddy_config:
 ```
+
+- Caddyfile:
+```
+{
+	log default {
+		output stdout
+		format json
+	}
+}
+
+CHANGEME_HOSTNAME:8443 {
+	redir https://CHANGEME_HOSTNAME{uri} permanent
+}
+
+CHANGEME_HOSTNAME {
+	reverse_proxy https://unifi:8443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+```
+
+1. Uncomment the two caddy sections in `compose.yml`.
+2. Change `CHANGEME_HOSTNAME` to your public hostname.
+
+### Common Setup
+
+Create:
 
 - unifi.service:
 ```desktop
@@ -114,29 +219,7 @@ ExecStop=/usr/bin/docker compose stop
 WantedBy=multi-user.target
 ```
 
-- Caddyfile:
-```
-{
-	log
-}
 
-CHANGEME_HOSTNAME:8443 {
-	redir https://CHANGEME_HOSTNAME{uri} permanent
-}
-
-CHANGEME_HOSTNAME {
-	reverse_proxy https://unifi:8443 {
-		transport http {
-			tls_insecure_skip_verify
-		}
-	}
-}
-
-```
-
-If using caddy for TLS:
-1. Uncomment the two caddy sections in `compose.yml`.
-2. Change `CHANGEME_HOSTNAME` to your public hostname.
 
 ## Run it!
 

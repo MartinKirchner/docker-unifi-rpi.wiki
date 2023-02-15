@@ -140,7 +140,7 @@ services:
       - work:/usr/lib/unifi/work
 
   caddy:
-    image: caddy:2.5.2-alpine
+    image: caddy:2-alpine
     restart: unless-stopped
     ports:
       - "80:80"

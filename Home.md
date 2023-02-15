@@ -185,9 +185,7 @@ CHANGEME_HOSTNAME {
 }
 
 ```
-
-1. Uncomment the two caddy sections in `compose.yml`.
-2. Change `CHANGEME_HOSTNAME` to your public hostname.
+Change `CHANGEME_HOSTNAME` to your public hostname.
 
 ### Common Setup
 

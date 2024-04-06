@@ -2,7 +2,7 @@ Welcome to the docker-unifi-rpi wiki!
 
 Find yourself a computer! It can be a raspberry pi, a server, etc.
 
-If you're running on a raspberry pi, I personally prefer ubuntu server: https://ubuntu.com/download/raspberry-pi
+If you're running on a raspberry pi, I personally prefer ubuntu server: https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview
 
 Now let's install docker.
 

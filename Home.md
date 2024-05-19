@@ -114,13 +114,13 @@ See: [Common Setup](#common-setup)
 
 **NOTE:** Unifi devices expect that they can reach the controller on port **8080**, so you cannot simply remap this port. If you remap this port nonetheless, you will see your devices in _Adopting_ state like this in the device overview:
 
-![Devices in Adopting state](/images/Device-in-adopting-state.png "Devices in Adopting state")
+[[https://raw.githubusercontent.com/MartinKirchner/docker-unifi-rpi/main/wiki-assets/images/Device-in-adopting-state.png]]
 
 However, you can fix this if you connect to the devices using SSH:
 
 1. Connect to the Unifi device with SSH. After a factory reset username and password are `ui/ui` or `ubnt/ubnt`. If they device is not in factory reset state you might find the credentials in the network controller `Settings | System | Advanced | Device Authentication`.
 2. In the shell of your device execute the command `set-inform http://192.168.49.99:8081/inform` (replace the IP and port of your controller).
-![Inform the device about your controller's IP and port](/images/ConfiguringController.png "Inform the device about your controller's IP and port")
+[[https://raw.githubusercontent.com/MartinKirchner/docker-unifi-rpi/a25801e2b8d6f81994ad05c656b4eb99e0546f5b/wiki-assets/images/ConfiguringController.png]]
 
 Helpful resource that documents the debug shell's commands: https://lazyadmin.nl/home-network/unifi-ssh-commands/
 

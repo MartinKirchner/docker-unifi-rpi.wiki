@@ -92,6 +92,7 @@ services:
       - "8880:8880"
       - "8843"
       - "6789:6789"
+      - "10001:10001"
     volumes:
       # Unifi v5.0.7 creates all of these directories (some remain empty)
       - config:/var/lib/unifi

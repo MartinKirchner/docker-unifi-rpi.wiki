@@ -112,7 +112,9 @@ volumes:
 ```
 See: [Common Setup](#common-setup)
 
-**NOTE:** Unifi devices expect that they can reach the controller on port **8080**, so you cannot simply remap this port. If you remap this port nonetheless, you will see your devices in _Adopting_ state like this in the device overview:
+#### Remapping of port 8080
+
+Unifi devices expect that they can reach the controller on port **8080**, so you cannot simply remap this port. If you remap this port nonetheless, you will see your devices in _Adopting_ state like this in the device overview:
 
 [[https://raw.githubusercontent.com/MartinKirchner/docker-unifi-rpi/main/wiki-assets/images/Device-in-adopting-state.png]]
 
